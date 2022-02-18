@@ -6,3 +6,5 @@ This is a variable (R) that lists all simulation experiments
 
 - `input`
 - `time`
+
+e.g. `experiment[[1]][["time"]]`
