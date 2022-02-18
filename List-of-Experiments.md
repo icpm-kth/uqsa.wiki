@@ -1,6 +1,8 @@
 This is a variable (R) that lists all simulation experiments
 
-## Sub
+## List Member Substructure
 
-1. 
-2. 
+`experiment[[1]]` has these entries
+
+- `input`
+- `time`
