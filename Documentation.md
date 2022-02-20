@@ -77,7 +77,7 @@ Function `preCalibration` runs the pre-calibration sampling basing on data from 
 *   `experiments` - a list of experiments, with the data to be used for the pre calibration
 *   `modelName` - name of the model
 *   `parDefVal` - vector with default parameters 
-*   `parIdx` - vector of indices corresponding to the parameters on which the uncertainty quantification has to be performed
+*   `parIdx` - vector of indices corresponding to the elements of the parameter vector on which the uncertainty quantification has to be performed
 *   `npc` - number of pre-calibration samples to be produced
 *   `copula` - R-vine copula representing the prior distribution
 *   `U` - 
@@ -107,5 +107,29 @@ Function `getMCMCPar` determines the starting parameters and covariance matrix t
 The output of `getMCMCPar` is a list of elements:
 *   `Sigma` - 
 *   `startPar` - matrix of `nChains` rows, where each of the rows corresponds to a starting parameter (the part on which the uncertainty quantification is being performed) for an ABCMCMC chain. The number of columns is therefore equal to the number of elements of the parameter vectors on which the uncertainty quantification is performed.
+
+### Get ABCMCMC draws
+```
+ABCMCMC <- function(experiments, modelName, startPar, parIdx, parDefVal, nSims, Sigma0, delta, U, Z, Y, copula, ll, ul, nCores, environment)
+```
+*    `experiments` - a list of experiments, with the data to be used to compare the simulated data to
+*    `modelName` - name of the SBtab model
+*    `startPar` - vector representing the starting parameter vector (part involved in the uncertainty quantification) of the chain 
+*    `parIdx` - vector of indices corresponding to the elements of the parameter vector on which the uncertainty quantification has to be performed
+*    `parDefVal` - vector with default parameters 
+*    `nSims` - number of samples required from each ABC-MCMC chain 
+*    `Sigma0` - covariance matrix to use in the transition kernel. The number of rows and the number of columns are equal to the length of the number of elements of the parameter vector on which the uncertainty quantification is performed
+*    `delta` - similarity cutoff, used to determine whether the simulated data are "close" to the experimental data
+*    `U` -
+*    `Z` -
+*    `Y` -
+*    `copula` - R-vine copula representing the prior distribution
+*    `ll` -
+*    `ul` -
+*    `nCores` - number of cores available for the parallelization of the simulation
+*    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
+
+The output of `ABCMCMC` is a matrix of `nSim` rows, where each row corresponds to a parameter (the part involved in the uncertainty quantification) of the ABCMCMC chain.
+
 
 
