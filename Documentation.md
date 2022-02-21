@@ -82,6 +82,7 @@ Function `preCalibration` runs the pre-calibration sampling basing on data from 
 *   `copula` - R-vine copula representing the prior distribution
 *   `U` - 
 *   `Z` -
+*   `getScore` - function that computes the distance between simulated and experimental data. 
 *   `nCores` - number of cores available for the parallelization of the simulation
 *   `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 
@@ -126,6 +127,7 @@ ABCMCMC <- function(experiments, modelName, startPar, parIdx, parDefVal, nSims, 
 *    `copula` - R-vine copula representing the prior distribution
 *    `ll` -
 *    `ul` -
+*    `getScore` - function that computes the distance between simulated and experimental data. 
 *    `nCores` - number of cores available for the parallelization of the simulation
 *    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 
