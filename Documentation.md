@@ -22,7 +22,7 @@ Besides, a function named `[Name of the model]_out.R` is created, which requires
 Example
 `sbtab_var <- import_from_SBtab(SBtabDir)`
 
-### Create a list of experiments
+### Create a list of experiments from SBtab
 
 Function `import_experiments.R` creates a list of experiments with the information from the SBtab files
 
@@ -45,7 +45,7 @@ import_experiments <- function(modelName, SBtabDir)
     
 
 
-### Simulate an ODE-model with function runModel.R
+### Simulate an ODE-model on multiple sets of initial conditions, parameters and/or inputs, in parallel
 
 ```
 runModel <- function(y0, modelFunctionName, params_inputs, outputTimes_list, outputFunctions_list, environment="R", mc.cores = 8)
@@ -89,7 +89,7 @@ The output of `preCalibration` is a list of elements:
 *   `preDelta` - vector of scores (distances) related to each of the `npc` sampled parameters. Each score is computed as the average of the scores (distances) between the data simulated with one of the sampled parameter, and all the experimental data from the experiments given in input.
 *   `prePar` - matrix of `npc` rows corresponding to one sample of the parameter vector (the part on which the uncertainty quantification is performed, therefore the number of columns of `prePar` is equal to the length of `parIdx`)
 
-### Starting parameters
+### Get starting parameters
 ```
 getMCMCPar <- function(prePar, preDelta, p, sfactor, delta, nChains)
 ```
