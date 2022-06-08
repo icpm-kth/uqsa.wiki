@@ -168,6 +168,25 @@ ABCMCMC <- function(experiments, modelName, startPar, parIdx, parDefVal, nSims, 
 The output of `ABCMCMC` is a matrix of `nSim` rows, where each row corresponds to a parameter (the part involved in the uncertainty quantification) of the ABCMCMC chain.
 
 
+### Check fit of newly sampled parameters with previous experimental data
 
+Values of parameters sampled using a given dataset can be checked against old data by means of the following function:
+```
+checkFitWithPreviousExperiments <- function(currentExpSet, experimentsIndices, modelName, draws, experiments, parVal, parIdx, getScore, delta, environment, nCores, nChains)
+```
+
+**Input** to `checkFitWithPreviousExperiments`:
+*    `currentExpSet` - index of the experimental dataset used to obtain `draws` 
+*    `experimentsIndices` - list of indices of the experiments, sorted according to the order in which we want to use them. The parameter samples in `draws` will be checked against the experimental data from the first dataset to the dataset immediately before `currentExpSet`.
+*    `modelName` - name of the SBtab model
+*    `draws` - matrix with parameter draws (each row corresponds to a sample), as the output of `ABCMCMC` function
+*    `experiments` - a list of experiments, with the data to be used to compare the simulated data to
+*    `parVal` - vector with default parameters 
+*    `parIdx` - vector of indices corresponding to the elements of the parameter vector on which the uncertainty quantification has to be performed
+*    `getScore` - function that computes the distance between simulated and experimental data. 
+*    `delta` - similarity cutoff, used to determine whether the simulated data are "close" to the experimental data
+*    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
+* `nCores` - number of cores available for the parallelization of the simulation
+* `nChains` - number of parallel Markov Chains as previously used in `ABCMCMC`
 
 
