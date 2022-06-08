@@ -1,3 +1,11 @@
+## Prerequisites
+To be able to use the package `uqsa`, it is necessary to have an R kernel installed and the following packages installed within your R distribution:
+* parallel
+* VineCopula
+* MASS
+* ks
+* R.utils
+
 ### Import an SBtab file in R
 
 To import an SBtab (collection of) file(s) it is possible to use the function `import_from_SBtab` defined in the file "import_from_SBtab.R".
