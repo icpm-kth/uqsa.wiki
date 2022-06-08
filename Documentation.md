@@ -2,8 +2,8 @@
 To be able to use the package `uqsa`, it is necessary to have installed
 * an R kernel,
 * the following packages within your R distribution: parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2,
-* the R package `a-kramer/SBtabVFGEN` to generate vector field files from SBtab (you can install it by running `remotes::install_github("a-kramer/SBtabVFGEN")`)
-* the R package `a-kramer/rgsl` to solve ODEs with the C library `gsl` (you can install it by running `remotes::install_github("a-kramer/rgsl")`)
+* the R package `a-kramer/SBtabVFGEN` to generate vector field files from SBtab (you can install it by running `remotes::install_github("a-kramer/SBtabVFGEN")`),
+* the R package `a-kramer/rgsl` to solve ODEs with the C library `gsl` (you can install it by running `remotes::install_github("a-kramer/rgsl")`).
 
 ### Import an SBtab file in R
 
@@ -87,8 +87,8 @@ Function `preCalibration` runs the pre-calibration sampling basing on data from 
 *   `parIdx` - vector of indices corresponding to the elements of the parameter vector on which the uncertainty quantification has to be performed
 *   `npc` - number of pre-calibration samples to be produced
 *   `copula` - R-vine copula representing the prior distribution
-*   `U` - 
-*   `Z` -
+*   `U` - marginal probability samples
+*   `Z` - cumulative density values for U
 *   `getScore` - function that computes the distance between simulated and experimental data. 
 *   `nCores` - number of cores available for the parallelization of the simulation
 *   `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
@@ -128,12 +128,12 @@ ABCMCMC <- function(experiments, modelName, startPar, parIdx, parDefVal, nSims, 
 *    `nSims` - number of samples required from each ABC-MCMC chain 
 *    `Sigma0` - covariance matrix to use in the transition kernel. The number of rows and the number of columns are equal to the length of the number of elements of the parameter vector on which the uncertainty quantification is performed
 *    `delta` - similarity cutoff, used to determine whether the simulated data are "close" to the experimental data
-*    `U` -
-*    `Z` -
-*    `Y` -
+*    `U` - marginal probability samples
+*    `Z` - cummulative density values for U
+*    `Y` - probability density values of U
 *    `copula` - R-vine copula representing the prior distribution
-*    `ll` -
-*    `ul` -
+*    `ll` - lower limit of parameter values
+*    `ul` - upper limit of parameter values
 *    `getScore` - function that computes the distance between simulated and experimental data. 
 *    `nCores` - number of cores available for the parallelization of the simulation
 *    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
