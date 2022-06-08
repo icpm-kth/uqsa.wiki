@@ -69,7 +69,7 @@ Function `runModel` simulates an ODE system given `n_sim` different sets of init
 *   `environment = R` - to integrate the ODE system with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 *	`mc.cores` - number of cores to use in the parallelization. The default value is set at mc.cores = 8.
 
-The output of `runModel` is a list of length `n_sim`. Each element of the list is:
+The **output** of `runModel` is a list of length `n_sim`. Each element of the list is:
 *   a vector with the output of the approximated solution of the ODE system in correspondence of the the time points defined in the `outputTimes_list`, if the output of the simulation is one dimensional
 *   a matrix, whose columns are the output of the approximated solution of the ODE system in correspondence of the the time points defined in the `outputTimes_list`, if the output is multidimensional.
 
@@ -100,6 +100,12 @@ fitCopula <- function(X,ll,ul, nCores)
 * `ul` - vector of upper limits: ul[i] is the upper limit of variable x[i]
 * `nCores` - number of cores available for the parallelization of the simulation
 
+The **output** of `fitCopula ` is a list of elements:
+* `copula` - R-vine copula representing the prior distribution
+* `U` - marginal probability samples
+* `Z` - cumulative density values for U
+* `Y` - probability density values of U
+
 ### Pre-calibration sampling
 
 ```
@@ -120,7 +126,7 @@ Function `preCalibration` runs the pre-calibration sampling basing on data from 
 *   `nCores` - number of cores available for the parallelization of the simulation
 *   `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 
-The output of `preCalibration` is a list of elements:
+The **output** of `preCalibration` is a list of elements:
 *   `preDelta` - vector of scores (distances) related to each of the `npc` sampled parameters. Each score is computed as the average of the scores (distances) between the data simulated with one of the sampled parameter, and all the experimental data from the experiments given in input.
 *   `prePar` - matrix of `npc` rows corresponding to one sample of the parameter vector (the part on which the uncertainty quantification is performed, therefore the number of columns of `prePar` is equal to the length of `parIdx`)
 
@@ -139,7 +145,7 @@ Function `getMCMCPar` determines the starting parameters and covariance matrix t
 *   `delta` - similarity cutoff, used to determine whether the simulated data are "close" to the experimental data
 *   `nChains` - number of starting parameter to pick randomly from the parameters in `prePar`, corresponding to the number of MCMC chains that will be run with the ABCMCMC method 
 
-The output of `getMCMCPar` is a list of elements:
+The **output** of `getMCMCPar` is a list of elements:
 *   `Sigma` - multivariate normal covariance of Markov chain transition kernel
 *   `startPar` - matrix of `nChains` rows, where each of the rows corresponds to a starting parameter (the part on which the uncertainty quantification is being performed) for an ABCMCMC chain. The number of columns is therefore equal to the number of elements of the parameter vectors on which the uncertainty quantification is performed.
 
@@ -165,7 +171,7 @@ ABCMCMC <- function(experiments, modelName, startPar, parIdx, parDefVal, nSims, 
 *    `nCores` - number of cores available for the parallelization of the simulation
 *    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 
-The output of `ABCMCMC` is a matrix of `nSim` rows, where each row corresponds to a parameter (the part involved in the uncertainty quantification) of the ABCMCMC chain.
+The **output** of `ABCMCMC` is a matrix of `nSim` rows, where each row corresponds to a parameter (the part involved in the uncertainty quantification) of the ABCMCMC chain.
 
 
 ### Check fit of newly sampled parameters with previous experimental data
@@ -188,5 +194,8 @@ checkFitWithPreviousExperiments <- function(currentExpSet, experimentsIndices, m
 *    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 * `nCores` - number of cores available for the parallelization of the simulation
 * `nChains` - number of parallel Markov Chains as previously used in `ABCMCMC`
+
+**Output** of `checkFitWithPreviousExperiments`:
+* `draws` - a matrix whose rows are a subset of the rows from the input matrix `draws`, that represent parameters that fit also the previous experimental dataset
 
 
