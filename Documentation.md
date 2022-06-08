@@ -1,13 +1,15 @@
 ## Prerequisites
-To be able to use the package `uqsa`, it is necessary to have installed
-* an R kernel,
-* the following packages within your R distribution: parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2,
+To be able to use the package `uqsa`, it is necessary to have installed:
+* (demo notebook) an R kernel for jupyter notebooks [IRkernel](https://github.com/IRkernel/IRkernel),
+* R packages: parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2,
 * the R package `a-kramer/SBtabVFGEN` to generate vector field files from SBtab (you can install it by running `remotes::install_github("a-kramer/SBtabVFGEN")`),
-* the R package `a-kramer/rgsl` to solve ODEs with the C library `gsl` (you can install it by running `remotes::install_github("a-kramer/rgsl")`).
+* the R package `a-kramer/rgsl` to solve ODEs with the odeiv2 part of the GNU scientific library (gsl) (you can install it by running `remotes::install_github("a-kramer/rgsl")`).
+
+all user visible functions have a manual (e.g. `> ?ABCMCMC` in R)
 
 ### Import an SBtab file in R
 
-To import an SBtab (collection of) file(s) it is possible to use the function `import_from_SBtab` defined in the file "import_from_SBtab.R".
+To import an SBtab document, a collection of [tsv](https://en.wikipedia.org/wiki/Tab-separated_values) files it is possible to use the function `import_from_SBtab` defined in the file "import_from_SBtab.R".
 
 For information about the SBtab data format please refer to [the official git repository](https://github.com/tlubitz/SBtab).
 
@@ -24,7 +26,7 @@ By running function `import_from_SBtab`, two files are created in folder `SBtabD
 * `model_name.vf` - SBtab converted into vfgen 
 * `model_name.R` - file containing the **vector field** and the **jacobian** of the ODE model described by the SBtab file
 
-Besides, a function named `[Name of the model]_out.R` is created, which requires as input a time point (`t`), a vector of states (`states`) and a vector of parameters (`parameters`) and returns a vector containing all the outputs of the model.
+Besides, a function named `[Name of the model]_out.R` is created, which requires as input a time point (`t`), a vector of states (`states`) and a vector of parameters (`parameters`) and returns a vector containing all the outputs of the model (outputs are similar to *observables*).
 
 Example
 `sbtab_var <- import_from_SBtab(SBtabDir)`
