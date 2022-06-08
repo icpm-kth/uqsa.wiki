@@ -1,10 +1,9 @@
 ## Prerequisites
-To be able to use the package `uqsa`, it is necessary to have an R kernel installed and the following packages installed within your R distribution:
-* parallel
-* VineCopula
-* MASS
-* ks
-* R.utils
+To be able to use the package `uqsa`, it is necessary to have installed
+* an R kernel,
+* the following packages within your R distribution: parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2,
+* the R package `a-kramer/SBtabVFGEN` to generate vector field files from SBtab (you can install it by running `remotes::install_github("a-kramer/SBtabVFGEN")`)
+* the R package `a-kramer/rgsl` to solve ODEs with the C library `gsl` (you can install it by running `remotes::install_github("a-kramer/rgsl")`)
 
 ### Import an SBtab file in R
 
