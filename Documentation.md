@@ -73,6 +73,33 @@ The output of `runModel` is a list of length `n_sim`. Each element of the list i
 *   a vector with the output of the approximated solution of the ODE system in correspondence of the the time points defined in the `outputTimes_list`, if the output of the simulation is one dimensional
 *   a matrix, whose columns are the output of the approximated solution of the ODE system in correspondence of the the time points defined in the `outputTimes_list`, if the output is multidimensional.
 
+
+### Copula functions
+```
+makeIndepCopula <- function(ll, ul)
+```
+Function `makeIndepCopula` generates a copula for independent variables that are uniformly distributed.
+
+**Input** to `makeIndepCopula`:
+* `ll` - vector of lower limits: ll[i] is the lower limit of random variable x[i]
+* `ul` - vector of upper limits: ul[i] is the upper limit of random variable x[i]
+
+The **output** of `makeIndepCopula ` is a list of elements:
+* `copula` - R-vine copula representing the prior distribution
+* `U` - marginal probability samples
+* `Z` - cumulative density values for U
+* `Y` - probability density values of U
+
+
+```
+fitCopula <- function(X,ll,ul, nCores) 
+```
+**Input** to `fitCopula`:
+* `X` - matrix whose rows are sample that characterizes the traget distribution
+* `ll` - vector of lower limits: ll[i] is the lower limit of variable x[i]
+* `ul` - vector of upper limits: ul[i] is the upper limit of variable x[i]
+* `nCores` - number of cores available for the parallelization of the simulation
+
 ### Pre-calibration sampling
 
 ```
@@ -113,7 +140,7 @@ Function `getMCMCPar` determines the starting parameters and covariance matrix t
 *   `nChains` - number of starting parameter to pick randomly from the parameters in `prePar`, corresponding to the number of MCMC chains that will be run with the ABCMCMC method 
 
 The output of `getMCMCPar` is a list of elements:
-*   `Sigma` - 
+*   `Sigma` - multivariate normal covariance of Markov chain transition kernel
 *   `startPar` - matrix of `nChains` rows, where each of the rows corresponds to a starting parameter (the part on which the uncertainty quantification is being performed) for an ABCMCMC chain. The number of columns is therefore equal to the number of elements of the parameter vectors on which the uncertainty quantification is performed.
 
 ### Get ABCMCMC draws
@@ -139,6 +166,8 @@ ABCMCMC <- function(experiments, modelName, startPar, parIdx, parDefVal, nSims, 
 *    `environment = R` - to integrate the ODE systems with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
 
 The output of `ABCMCMC` is a matrix of `nSim` rows, where each row corresponds to a parameter (the part involved in the uncertainty quantification) of the ABCMCMC chain.
+
+
 
 
 
