@@ -1,8 +1,8 @@
 ## Prerequisites
 The R package `uqsa` depends on the following packages, which need to be installed beforehand:
 * parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2;
-* the R package `a-kramer/SBtabVFGEN`, used to generate vector field files from SBtab files (it can be installed by running `remotes::install_github("a-kramer/SBtabVFGEN")`);
-* the R package `a-kramer/rgsl`, used to solve ODEs in C using functions from the GNU scientific library (gsl) (you can install it by running `remotes::install_github("a-kramer/rgsl")`).
+* the R package `icpm-kth/SBtabVFGEN`, used to generate vector field files from SBtab files (it can be installed by running `remotes::install_github("icpm-kth/SBtabVFGEN")`);
+* the R package `icpm-kth/rgsl`, used to solve ODEs in C using functions from the GNU scientific library (gsl) (you can install it by running `remotes::install_github("icpm-kth/rgsl")`).
 
 Besides, an R kernel for jupyter notebooks [IRkernel](https://github.com/IRkernel/IRkernel) is required to run the Jupyter notebook with examples.
 
