@@ -10,7 +10,7 @@ All user visible functions have a manual (e.g. run `> ?ABCMCMC` in R)
 
 ## Import model and data from an SBtab file into R
 
-The R package `uqsa` imports models and corresponding data stored in SBtab files. SBtab is a table format for system biology. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
+The R package `uqsa` imports systems biology models and corresponding data stored in SBtab files. SBtab is a table format for system biology. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
 
 An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-separated_values) files, each containing different information about model and data. All the .tsv files must be located in the same directory. In the following, `SBtabDir` denotes a character variable containing the path of the directory with the SBtab files. 
 
@@ -21,6 +21,31 @@ Functions `import_from_SBtab` and `import_experiments` (defined in file "import_
 ```
 import_from_SBtab <- function(SBtabDir)
 ```
+
+#' Import Systems Biology Models given in Tabular Form
+#'
+#' This function uses SBtabVFGEN to read a series of tsv files, each
+#' containing one systems biology table that together create a model
+#' (Reactions, Parameters, etc.). The model is converted to a vfgen
+#' compatible file. This file is processed by vfgen through a system
+#' call to create source code for R (deSolve) and C (GSL solvers).
+#'
+#' This requires vfgen to be installed
+#' (https://github.com/WarrenWeckesser/vfgen) - not an R package.
+#'
+#' SBtab is a particular convention on how to structure the tables
+#' (sbtab.net)
+#'
+#' @export
+#' @param SBtabDir the directory that contains `.tsv` files (with SBtab content)
+#' @return a model as a list of data.frames, one per tsv file, the
+#'     Document title is attached as a comment attribute:
+#'     comment(model) = Document Title
+#' @examples
+#'  model <- import_from_SBtab("./model")
+#'  comment(model)
+#'  source("model.R")
+
 **Input** to function `import_from_SBtab`:
 * the directory `SBtabDir` in which the SBtab spreadsheet are saved as tsv files
 
