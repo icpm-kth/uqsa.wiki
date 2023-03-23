@@ -16,7 +16,7 @@ An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-sep
 
 Functions `import_from_SBtab` and `import_experiments` (defined in file "import_from_SBtab.R") allow to import, respectively, a model and its corresponding experimental data from SBtab files.
 
-### Import Systems Biology Models given in Tabular Form with `import_from_SBtab`
+### `import_from_SBtab` - Import Systems Biology Models given in Tabular Form
 
 ```
 import_from_SBtab <- function(SBtabDir)
@@ -46,7 +46,7 @@ By running function `import_from_SBtab`, two files are created in folder `SBtabD
 * `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
 
 
-### Reads the Data and Model Contained in an SBtab Document (tsv) - `import_experiments`
+### `import_experiments` - Reads the Data and Model Contained in an SBtab Document (tsv)
 ```
 import_experiments <- function(modelName=NULL, SBtabDir)
 ```
