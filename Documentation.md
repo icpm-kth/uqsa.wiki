@@ -26,9 +26,11 @@ This function uses SBtabVFGEN to read a series of tsv files, each containing one
 This requires [vfgen](https://github.com/WarrenWeckesser/vfgen) to be installed (it is not an R package).
 
 **Input arguments**
+
 * `SBtabDir` - the directory that contains the`.tsv` files with SBtab content
 
 **Output**
+
 model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title"
 
 _Example_
