@@ -33,7 +33,15 @@ This requires [vfgen](https://github.com/WarrenWeckesser/vfgen) to be installed 
 
 **Output**(list)
 
-The model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title"
+The model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title". The list contains the following elements:
+    - `Compound`
+    - `Compound`
+    - `Compound`
+    - `Compound`
+    - `Compound`
+    - `Compound`
+    - `Compound`
+
 
 _Example_
 
