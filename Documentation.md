@@ -111,6 +111,31 @@ List `out` whose elements correspond to a simulation for each experiment provide
      - `state` (numeric) - value of the approximated solution of the ODE system at each time point as the experimental measurements
      - `func` (numeric) - value of the output at each time point as the experimental measurements
 
+## ``checkModel`` - Find the simulation file for a given model
+```
+checkModel <- function(modelName,modelFile=NULL)
+```
+
+This function returns the model name, with some additional comments about the file. 
+As an alternative to this function, it is sufficient to write 
+```
+modelName <- "test_ode_model"             # or some other model name
+comment(modelName) <- "test_ode_model.so" # or .R
+```
+
+This function will not attempt to find a model file, other than in the current directory. But, checkModel will compile a GSL compatible C source file into a shared object if modelFile ends with `.c` and stop if that doesn't work. 
+In any case, this function stops execution if the model file doesn't exist.
+
+**Input arguments**
+* `modelName` (character)
+* `modelFile` (charactet) - a string, if the model file is different from "modelName.R". If the file name ends in `.c`, the c source will be compiled to a shared library.
+
+**Output** (charactet)
+The returned value is "modelName" with an additional comment about which file to use for simulations.
+
+***
+
+
 
 ### Copula functions
 ```
