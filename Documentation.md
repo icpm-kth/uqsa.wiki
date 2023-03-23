@@ -1,4 +1,4 @@
-## Prerequisites
+# Prerequisites
 The R package `uqsa` depends on the following packages, which need to be installed beforehand:
 * parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2;
 * the R package `icpm-kth/SBtabVFGEN`, used to generate vector field files from SBtab files (it can be installed by running `remotes::install_github("icpm-kth/SBtabVFGEN")`);
@@ -8,7 +8,9 @@ Besides, an R kernel for jupyter notebooks [IRkernel](https://github.com/IRkerne
 
 All user visible functions have a manual (e.g. run `> ?ABCMCMC` in R)
 
-## Import model and data from an SBtab file into R
+***
+
+# Import model and data from an SBtab file into R
 
 The R package `uqsa` imports systems biology models and corresponding data stored in SBtab files. SBtab is a table format for system biology. An SBtab Document is a set of tables that represent reactions, compounds, parameters, and measured data that correspond to simulations of the model under certain input conditions and initial values. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
 
@@ -16,7 +18,7 @@ An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-sep
 
 Functions `import_from_SBtab` and `import_experiments` (defined in file "import_from_SBtab.R") allow to import, respectively, a model and its corresponding experimental data from SBtab files.
 
-### `import_from_SBtab` - Import Systems Biology Models given in Tabular Form
+## `import_from_SBtab` - Import Systems Biology Models given in Tabular Form
 
 ```
 import_from_SBtab <- function(SBtabDir)
@@ -46,7 +48,7 @@ By running function `import_from_SBtab`, two files are created in folder `SBtabD
 * `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
 
 
-### `import_experiments` - Reads the Data and Model Contained in an SBtab Document (tsv)
+## `import_experiments` - Reads the Data and Model Contained in an SBtab Document (tsv)
 ```
 import_experiments <- function(modelName=NULL, SBtabDir)
 ```
@@ -69,15 +71,43 @@ List `experiments` of simulation experiments and data corresponding to that simu
     - `errorNames` (character) - (if available in the SBtab) vector of names of the error measurements
     - `errorValues` (numeric) - (if available in the SBtab) vector of of the same length as `outputTimes`, containing the measurement errors at each time point
 
+***
 
-    
+# Simulate Systems Biology Models
 
+A fundamental task performed in our toolset is simulating from the model (imported from an SBtab document), given different choices of initial states, parameters and inputs. The functions defines in file "runModel.R" are related to this task.
 
-### Simulate an ODE-model on multiple sets of initial conditions, parameters and/or inputs, in parallel
-
+## ``runModel`` - Simulate an Experiment using an ODE Model
 ```
-runModel <- function(y0, modelFunctionName, params_inputs, outputTimes_list, outputFunctions_list, environment="R", mc.cores = 8)
+runModel <- function(experiments, modelName,  parABC, parMap=identity, mc.cores = detectCores())
 ```
+
+Simulation experiments (imported with `import_experiments`) consist at least of initial values for the state variables, a parameter vector, and a list of times at which the solution needs to be known.
+
+This function uses the GSL solvers, or the R solver deSolve [default] to simulate the ODE model with the initial states and input characteristic of the experiments provided in input. In addition, a model usually has observables: values that depend on the state variables and can be measured in a real experiment. These are modeled by output functions.
+
+ We distinguish normal parameters and input parameters. Input parameters are known and not subject to any estimation
+#' procedure. Furthermore, they are meant to represent the
+#' experimental conditions, so they are either under direct control of
+#' the experimenter or very carefully measured. The inputs are
+#' probably different for each simulation experiment in at least one
+#' value.
+#'
+#' If the environment variable is set to "C", then this function will
+#' attempt to compile the file modelName_gvf.c to a shared library
+#' modelName.so, if it doesn't already exist.
+#'
+#' @export
+#' @param experiments list of experiments to simulate
+#' @param modelName used to find model files and functions within the
+#'     file (a prefix)
+#' @param parABC a matrix of column vectors; each column
+#'     contains a vector of both normal parameters (e.g. kinetic
+#'     params like kf and kr) and input_parameters (concatenated in
+#'     that order). With N columns, N simulations will be performed.
+#' @param mc.cores number of cores to use (defaults to 8)
+#' @return output function values
+
 
 Function `runModel` simulates an ODE system given `n_sim` different sets of initial condition, parameters and inputs, time vectors and outputs. The `n_sim` simulations are performed in parallel.
 
