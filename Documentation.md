@@ -16,50 +16,34 @@ An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-sep
 
 Functions `import_from_SBtab` and `import_experiments` (defined in file "import_from_SBtab.R") allow to import, respectively, a model and its corresponding experimental data from SBtab files.
 
-### Import a model with `import_from_SBtab`
+### Import Systems Biology Models given in Tabular Form with `import_from_SBtab`
 
 ```
 import_from_SBtab <- function(SBtabDir)
 ```
+This function uses SBtabVFGEN to read a series of tsv files, each containing one systems biology table that together create a model (Reactions, Parameters, etc.). The model is converted to a vfgen compatible file. This file is processed by vfgen through a system call to create source code for R (deSolve) and C (GSL solvers).
 
-#' Import Systems Biology Models given in Tabular Form
-#'
-#' This function uses SBtabVFGEN to read a series of tsv files, each
-#' containing one systems biology table that together create a model
-#' (Reactions, Parameters, etc.). The model is converted to a vfgen
-#' compatible file. This file is processed by vfgen through a system
-#' call to create source code for R (deSolve) and C (GSL solvers).
-#'
-#' This requires vfgen to be installed
-#' (https://github.com/WarrenWeckesser/vfgen) - not an R package.
-#'
-#' SBtab is a particular convention on how to structure the tables
-#' (sbtab.net)
-#'
-#' @export
-#' @param SBtabDir the directory that contains `.tsv` files (with SBtab content)
-#' @return a model as a list of data.frames, one per tsv file, the
-#'     Document title is attached as a comment attribute:
-#'     comment(model) = Document Title
-#' @examples
-#'  model <- import_from_SBtab("./model")
-#'  comment(model)
-#'  source("model.R")
+This requires [vfgen](https://github.com/WarrenWeckesser/vfgen) to be installed (it is not an R package).
 
-**Input** to function `import_from_SBtab`:
-* the directory `SBtabDir` in which the SBtab spreadsheet are saved as tsv files
+**Input arguments**
+* `SBtabDir` - the directory that contains the`.tsv` files with SBtab content
 
-**Output** of function `import_from_SBtab`:
-* an R variable with the information from the SBtab spreadsheets
+**Output**
+model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title"
+
+_Example_
+```
+model <- import_from_SBtab(SBtabDir)
+comment(model)
+source("model.R")
+```
 
 By running function `import_from_SBtab`, two files are created in folder `SBtabDir`:
-* `model_name.vf` - SBtab converted into vfgen 
-* `model_name.R` - file containing the **vector field** and the **jacobian** of the ODE model described by the SBtab file
+* `model_name.vf` - SBtab file converted into vfgen 
+* `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
 
 Besides, a function named `[Name of the model]_out.R` is created, which requires as input a time point (`t`), a vector of states (`states`) and a vector of parameters (`parameters`) and returns a vector containing all the outputs of the model (outputs are similar to *observables*).
 
-Example
-`sbtab_var <- import_from_SBtab(SBtabDir)`
 
 ### Create a list of experiments from SBtab
 
