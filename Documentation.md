@@ -133,6 +133,24 @@ In any case, this function stops execution if the model file doesn't exist.
 **Output** (charactet)
 The returned value is "modelName" with an additional comment about which file to use for simulations.
 
+
+## `makeObjective` - Creates Objective functions from ingredients
+
+```
+makeObjective <- function(experiments,modelName,distance,parMap=identity,mc.cores=detectCores())
+```
+
+This function creates a function
+the returned objective function has only one argument (the ABC
+#' parameters)
+#'
+#' @export
+#' @param experiments a list of simulation experiments
+#' @param modelName and model storage file as comment
+#' @param getScore a function that calculates ABC scores
+#' @param parMap a function that transforms ABC variables into acceptable model parameters
+#' @param mc.cores number of cores to use
+#' @return an objective function
 ***
 
 
