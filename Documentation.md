@@ -10,7 +10,7 @@ All user visible functions have a manual (e.g. run `> ?ABCMCMC` in R)
 
 ## Import model and data from an SBtab file into R
 
-The R package `uqsa` imports systems biology models and corresponding data stored in SBtab files. SBtab is a table format for system biology. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
+The R package `uqsa` imports systems biology models and corresponding data stored in SBtab files. SBtab is a table format for system biology. An SBtab Document is a set of tables that represent reactions, compounds, parameters, and measured data that correspond to simulations of the model under certain input conditions and initial values. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
 
 An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-separated_values) files, each containing different information about model and data. All the .tsv files must be located in the same directory. In the following, `SBtabDir` denotes a character variable containing the path of the directory with the SBtab files. 
 
@@ -27,13 +27,14 @@ This requires [vfgen](https://github.com/WarrenWeckesser/vfgen) to be installed 
 
 **Input arguments**
 
-* `SBtabDir` - the directory that contains the`.tsv` files with SBtab content
+* `SBtabDir` (string) - local directory that contains the`.tsv` files with SBtab content
 
-**Output**
+**Output**(list)
 
-model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title"
+The model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title"
 
 _Example_
+
 ```
 model <- import_from_SBtab(SBtabDir)
 comment(model)
@@ -44,29 +45,31 @@ By running function `import_from_SBtab`, two files are created in folder `SBtabD
 * `model_name.vf` - SBtab file converted into vfgen 
 * `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
 
-Besides, a function named `[Name of the model]_out.R` is created, which requires as input a time point (`t`), a vector of states (`states`) and a vector of parameters (`parameters`) and returns a vector containing all the outputs of the model (outputs are similar to *observables*).
 
-
-### Create a list of experiments from SBtab
-
-Function `import_experiments.R` creates a list of experiments with the information from the SBtab files
-
+### Reads the Data and Model Contained in an SBtab Document (tsv) - `import_experiments`
 ```
-import_experiments <- function(modelName, SBtabDir)
+import_experiments <- function(modelName=NULL, SBtabDir)
 ```
-**Input**  to function `import_experiments`:
-* `modelName` - name of the SBtab model
-* `SBtabDir`- directory containing the SBtab files
+This function imports the information contained in the SBtab document using the SBtabVFGEN package.
+The data contents are reorganised into a list of simulation experiments (initial values, measurement time points, etc.).
 
-**Output** of function `import_experiments`:
-- a list `experiments`, where each element `experiments[[i]]` of this list is itself a list with the following objects:
-    - `initialState - vector with the initial state of the experiment
-    - `input` - vector with the input to the experiment
-    - `outputTimes` - vector of time points at which the output measurements of the experiments were performed
-    - `outputNames` - vector of strings with the names of the corresponding output compounds
-    - `outputId` - vector of strings with the SBtab id of the corresponding output compounds
-    - `outputValues` - vector with the same length as `outputTimes`, containing the time measurements of the output
-    - `outputFunction` - function that transforms the state vector (given as input) into a vector of outputs, corresponding to the quantity measured in the considered experiment
+**Input arguments**
+* `modelName` (character) - name of the SBtab document
+* `SBtabDir` (character) - local directory that contains the`.tsv` files with SBtab content
+
+**Output** (list)
+List `experiments` of simulation experiments and data corresponding to that simulation. Each element `experiments[[i]]` of the list corresponds to a simulation experiment and it is, in turn, a list with the following elements:
+    - `initialState` (numeric) - vector of initial states of the experiment
+    - `input` (numeric) - vector of inputs to the experiment
+    - `outputTimes` (numeric) - vector of time points at which the output measurements of the experiments were performed
+    - `outputNames` (character) - vector of names of the corresponding output compounds
+    - `outputId` (character) - strings with the SBtab id of the corresponding output compounds
+    - `outputValues` (numeric) - vector of the same length as `outputTimes`, containing the time measurements of the output
+    - `outputFunction` (function) - function that transforms the state vector (given as input) into a vector of outputs, corresponding to the quantity measured in the considered experiment
+    - `errorNames` (character) - (if available in the SBtab) vector of names of the error measurements
+    - `errorValues` (numeric) - (if available in the SBtab) vector of of the same length as `outputTimes`, containing the measurement errors at each time point
+
+
     
 
 
