@@ -16,7 +16,7 @@ An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-sep
 
 Functions `import_from_SBtab` and `import_experiments` (defined in file "import_from_SBtab.R") allow to import, respectively, a model and its corresponding experimental data from SBtab files.
 
-### Import a model (`import_from_SBtab`)
+### Import a model with `import_from_SBtab`
 
 ```
 import_from_SBtab <- function(SBtabDir)
