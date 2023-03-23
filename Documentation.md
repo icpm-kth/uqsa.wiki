@@ -33,14 +33,14 @@ This requires [vfgen](https://github.com/WarrenWeckesser/vfgen) to be installed 
 
 **Output**(list)
 
-The model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title". The list contains the following elements:
-    - `Compound`
-    - `Compound`
-    - `Compound`
-    - `Compound`
-    - `Compound`
-    - `Compound`
-    - `Compound`
+The model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title". The list contains the following elements, containing information about several parts of the model:
+    - `Compound` (list)
+    - `Input` (list)
+    - `Output` (list)
+    - `Parameter` (list)
+    - `Reactions` (list)
+    - `Expressions` (list) - expressions that relate compounds and parameters with each other
+    - `Experiments` (list) - list with information about experiments. Detailed information about each experiments is saved in different variables, one variable for each experiment.
 
 
 _Example_
@@ -85,52 +85,31 @@ List `experiments` of simulation experiments and data corresponding to that simu
 
 A fundamental task performed in our toolset is simulating from the model (imported from an SBtab document), given different choices of initial states, parameters and inputs. The functions defines in file "runModel.R" are related to this task.
 
+Simulation experiments (imported with `import_experiments`) consist at least of initial values for the state variables, a parameter vector, and a list of times at which the solution needs to be known. In addition, a model usually has observables: values that depend on the state variables and can be measured in a real experiment. These are modeled by output functions, also imported via `import_experiments`.
+
+We distinguish normal parameters (that we refer to as _parameters_) and input parameters (that we call _inputs_). _Input_ parameters are known and not subject to any estimation procedure. Furthermore, they are meant to represent the experimental conditions, so they are either under direct control of the experimenter or very carefully measured. The inputs are probably different for each simulation experiment in at least one value.
+
 ## ``runModel`` - Simulate an Experiment using an ODE Model
 ```
 runModel <- function(experiments, modelName,  parABC, parMap=identity, mc.cores = detectCores())
 ```
 
-Simulation experiments (imported with `import_experiments`) consist at least of initial values for the state variables, a parameter vector, and a list of times at which the solution needs to be known.
+This function uses the GSL solvers, or the R solver deSolve [default] to simulate the ODE model with the initial states and input characteristic of the experiments provided in input.
 
-This function uses the GSL solvers, or the R solver deSolve [default] to simulate the ODE model with the initial states and input characteristic of the experiments provided in input. In addition, a model usually has observables: values that depend on the state variables and can be measured in a real experiment. These are modeled by output functions.
+If the environment variable is set to "C", then this function will attempt to compile the file modelName_gvf.c to a shared library modelName.so, if it doesn't already exist.
 
- We distinguish normal parameters and input parameters. Input parameters are known and not subject to any estimation
-#' procedure. Furthermore, they are meant to represent the
-#' experimental conditions, so they are either under direct control of
-#' the experimenter or very carefully measured. The inputs are
-#' probably different for each simulation experiment in at least one
-#' value.
-#'
-#' If the environment variable is set to "C", then this function will
-#' attempt to compile the file modelName_gvf.c to a shared library
-#' modelName.so, if it doesn't already exist.
-#'
-#' @export
-#' @param experiments list of experiments to simulate
-#' @param modelName used to find model files and functions within the
-#'     file (a prefix)
-#' @param parABC a matrix of column vectors; each column
-#'     contains a vector of both normal parameters (e.g. kinetic
-#'     params like kf and kr) and input_parameters (concatenated in
-#'     that order). With N columns, N simulations will be performed.
-#' @param mc.cores number of cores to use (defaults to 8)
-#' @return output function values
+**Input arguments**
+* `experiments` (list) - experiments to simulate. Each experiment variable is an element of the variable `experiments` that is imported via function `import_experiments`
+* `modelName`(character) - used to find model files and functions within the file (a prefix)
+* `parABC` (numeric) - a matrix of column vectors; each column contains a vector of both normal parameters (e.g. kinetic parameters like kf and kr) and input_parameters (concatenated in that order, i.e. first parameters, then inputs). If the number of columns is N, N simulations will be performed.
+* `mc.cores` (integer) - number of cores to use (defaults to 8)
+* `parMap` (function) - re-mapping function to apply to parameters (e.g. to switch from a linear to a logarithmic scale)
 
+**Output** (list)
 
-Function `runModel` simulates an ODE system given `n_sim` different sets of initial condition, parameters and inputs, time vectors and outputs. The `n_sim` simulations are performed in parallel.
-
-**Input** to `runModel`:
-*	`y0` - a vector of initial conditions, whose dimension is equal to the dimension of the state variables
-*   `modelFunctionName` - a string with the name of the model
-*   `params_inputs` - a matrix of dimension `(n_params + n_input) * n_sim`, whose columns (each one related to one simulation) are vectors where the first part corresponds to the parameter vector, and the second part to the input vector
-*   `outputTimes_list` - list of vectors of times at which the ODE solution has to be computed (each vector corresponding to one simulation)
-*   `outputFunctions_list` - list of functions that transform a state vector (given in input) into a vector of outputs
-*   `environment = R` - to integrate the ODE system with the R-solver lsode (from the R package `deSolve`), or `environment = C` to use the C-solver  gsl_odeiv2 (from the C library `gsl`). The default value is set at `environment = R`.
-*	`mc.cores` - number of cores to use in the parallelization. The default value is set at mc.cores = 8.
-
-The **output** of `runModel` is a list of length `n_sim`. Each element of the list is:
-*   a vector with the output of the approximated solution of the ODE system in correspondence of the the time points defined in the `outputTimes_list`, if the output of the simulation is one dimensional
-*   a matrix, whose columns are the output of the approximated solution of the ODE system in correspondence of the the time points defined in the `outputTimes_list`, if the output is multidimensional.
+List `out` whose elements correspond to a simulation for each experiment provided in the input argument `experiments`. Each element is in turn a list, with elements:
+     - `state` (numeric) - value of the approximated solution of the ODE system at each time point as the experimental measurements
+     - `func` (numeric) - value of the output at each time point as the experimental measurements
 
 
 ### Copula functions
