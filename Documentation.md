@@ -195,10 +195,8 @@ This function tests the samples in `draws` with experimental data that have not 
 Filtered subset (matrix) of acceptable parameter draws
 
 ***
-# HERE
+
 ***
-
-
 
 ### Copula functions
 ```
