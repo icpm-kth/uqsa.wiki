@@ -50,7 +50,7 @@ For the ODE models we added measurement noise or used a acceptance probability i
 The demo R scrips can be found in the folder [`inst/extdata`](https://github.com/icpm-kth/uqsa/tree/master/inst/extdata).
 
 
-# References
+# Cite
 
 ## Original work
 
