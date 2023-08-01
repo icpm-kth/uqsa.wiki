@@ -281,7 +281,7 @@ The Approximate Bayesian Computation Markov chain Monte Carlo (ABCMCMC) algorith
 
 ## Acceptance criteria
 * **Distance function**
-* **Using ABC with deterministic models (acceptance probability or adding noise)**
+* **Acceptance probability**
 
 
 ## R-functions
