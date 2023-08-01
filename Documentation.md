@@ -119,8 +119,8 @@ An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-sep
 Functions `import_from_SBtab` and `import_experiments` (defined in file "import_from_SBtab.R") allow to import, respectively, a model and its corresponding experimental data from SBtab files.
 
 
-
-## `import_from_SBtab` 
+## R-functions
+### `import_from_SBtab` 
 
 Import Systems Biology Models given in Tabular Form
 
@@ -160,7 +160,7 @@ By running function `import_from_SBtab`, two files are created in folder `SBtabD
 * `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
 
 
-## `import_experiments` 
+### `import_experiments` 
 Reads the Data and Model Contained in an SBtab Document (tsv)
 
 ```
@@ -195,7 +195,9 @@ Simulation experiments (imported with `import_experiments`) consist at least of 
 
 We distinguish normal parameters (that we refer to as _parameters_) and input parameters (that we call _inputs_). _Input_ parameters are known and not subject to any estimation procedure. Furthermore, they are meant to represent the experimental conditions, so they are either under direct control of the experimenter or very carefully measured. The inputs are probably different for each simulation experiment in at least one value.
 
-## ``runModel``
+## R-functions
+
+### ``runModel``
 
 Simulate an Experiment using an ODE Model
 ```
@@ -219,7 +221,7 @@ List `out` whose elements correspond to a simulation for each experiment provide
      - `state` (numeric) - value of the approximated solution of the ODE system at each time point as the experimental measurements
      - `func` (numeric) - value of the output at each time point as the experimental measurements
 
-## ``checkModel`` 
+### ``checkModel`` 
 
 Find the simulation file for a given model
 
@@ -245,7 +247,7 @@ In any case, this function stops execution if the model file doesn't exist.
 The returned value is "modelName" with an additional comment about which file to use for simulations.
 
 
-## `makeObjective` 
+### `makeObjective` 
 
 Creates Objective functions from ingredients
 
@@ -271,7 +273,9 @@ The output is a function that accepts one argument as input (a numeric vector or
 
 The Approximate Bayesian Computation Markov chain Monte Carlo (ABCMCMC) algorithm is implemented in our toolset in function `ABCMCMC`. In the ABCMCMC algorithm, parameters are proposed and used to simulate the model. The simulated data are then compared with the experimental data. Usually, not all the experimental data are used in this process. It is therefore interesting to check if a chain of sampled parameters is "in agreement" with another set of experimental data, which was not use to generate the ABCMCMC chain of samples. This can be performed with function `checkFitWithPreviousExperiments`.
 
-## `ABCMCMC` 
+## R-functions
+
+### `ABCMCMC` 
 
 Build a chain of parameters approximately distributed as the posterior distribution of model parameters
 
@@ -296,7 +300,7 @@ The output of `ABCMCMC` is a list containing the following data:
 * `acceptanceRate` (numeric) - fraction of parameters in the ABCMCMC chain that were proposed and accepted.
 * `nRegularizations` (integer) - number of regularizations performed on the covariance matrix for the moves proposed in the algorithm
 
-## `checkFitWithPreviousExperiments` 
+### `checkFitWithPreviousExperiments` 
 
 ABC acceptance of currently sampled values given old data (Prior)
 
@@ -314,4 +318,6 @@ This function tests the samples in `draws` with experimental data that have not 
 Filtered subset (matrix) of acceptable parameter draws
 
 # Perform global sensitivity analysis (on the posterior sample)
+
+## R-functions
 
