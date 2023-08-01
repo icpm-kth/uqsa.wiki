@@ -112,7 +112,7 @@ biology and translational science, 123, 277-304.
 
 # Import model and data from an SBtab file into R
 
-The R package `uqsa` imports systems biology models and corresponding data stored in (SBtab)[https://www.sbtab.net] files. SBtab is a table format for system biology. An SBtab Document is a set of tables that represent reactions, compounds, parameters, and measured data that correspond to simulations of the model under certain input conditions and initial values. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
+The R package `uqsa` imports systems biology models and corresponding data stored in [SBtab](https://www.sbtab.net) files. SBtab is a table format for system biology. An SBtab Document is a set of tables that represent reactions, compounds, parameters, and measured data that correspond to simulations of the model under certain input conditions and initial values. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
 
 An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-separated_values) files, each containing different information about model and data. All the .tsv files must be located in the same directory. In the following, `SBtabDir` denotes a character variable containing the path of the directory with the SBtab files. 
 
@@ -272,6 +272,15 @@ The output is a function that accepts one argument as input (a numeric vector or
 # Perform ABC Sampling of Model Parameters (via ABC-MCMC)
 
 The Approximate Bayesian Computation Markov chain Monte Carlo (ABCMCMC) algorithm is implemented in our toolset in function `ABCMCMC`. In the ABCMCMC algorithm, parameters are proposed and used to simulate the model. The simulated data are then compared with the experimental data. Usually, not all the experimental data are used in this process. It is therefore interesting to check if a chain of sampled parameters is "in agreement" with another set of experimental data, which was not use to generate the ABCMCMC chain of samples. This can be performed with function `checkFitWithPreviousExperiments`.
+
+## Prior
+* **Uniform**
+* **Normal**
+
+## Acceptance criteria
+* **Distance function**
+* **Using ABC with deterministic models**
+
 
 ## R-functions
 
