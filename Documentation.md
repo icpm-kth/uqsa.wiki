@@ -1,3 +1,22 @@
+## Installation
+
+```R
+# requires the 'remotes' package
+remotes::install_github("icpm-kth/uqsa")
+```
+
+Alternatively, download a release `tar.gz` or `zip` file and run
+
+```sh
+R CMD INSTALL uqsa*.{tar.gz,zip}
+```
+
+## License
+
+The code is distributed under the GNU General Public License v3.0.
+
+
+
 # Prerequisites
 The R package `uqsa` depends on the following packages, which need to be installed beforehand:
 * parallel, VineCopula, MASS, ks, R.utils, deSolve, reshape2, ggplot2;
