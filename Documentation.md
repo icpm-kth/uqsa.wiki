@@ -333,6 +333,6 @@ Filtered subset (matrix) of acceptable parameter draws
 ## R-functions
 
 
-#References
+# References
 
 Alahmadi, A. A., Flegg, J. A., Cochrane, D. G., Drovandi, C. C., & Keith, J. M. (2020). A comparison of approximate versus exact techniques for Bayesian parameter inference in nonlinear ordinary differential equation models. Royal Society open science, 7(3), 191315.  http://dx.doi.org/10.1098/rsos.191315
