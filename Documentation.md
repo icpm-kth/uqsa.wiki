@@ -120,7 +120,9 @@ Functions `import_from_SBtab` and `import_experiments` (defined in file "import_
 
 
 
-## `import_from_SBtab` - Import Systems Biology Models given in Tabular Form
+## `import_from_SBtab` 
+
+Import Systems Biology Models given in Tabular Form
 
 ```
 import_from_SBtab <- function(SBtabDir)
@@ -158,7 +160,9 @@ By running function `import_from_SBtab`, two files are created in folder `SBtabD
 * `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
 
 
-## `import_experiments` - Reads the Data and Model Contained in an SBtab Document (tsv)
+## `import_experiments` 
+Reads the Data and Model Contained in an SBtab Document (tsv)
+
 ```
 import_experiments <- function(modelName=NULL, SBtabDir)
 ```
@@ -191,7 +195,9 @@ Simulation experiments (imported with `import_experiments`) consist at least of 
 
 We distinguish normal parameters (that we refer to as _parameters_) and input parameters (that we call _inputs_). _Input_ parameters are known and not subject to any estimation procedure. Furthermore, they are meant to represent the experimental conditions, so they are either under direct control of the experimenter or very carefully measured. The inputs are probably different for each simulation experiment in at least one value.
 
-## ``runModel`` - Simulate an Experiment using an ODE Model
+## ``runModel``
+
+Simulate an Experiment using an ODE Model
 ```
 runModel <- function(experiments, modelName,  parABC, parMap=identity, mc.cores = detectCores())
 ```
@@ -213,7 +219,10 @@ List `out` whose elements correspond to a simulation for each experiment provide
      - `state` (numeric) - value of the approximated solution of the ODE system at each time point as the experimental measurements
      - `func` (numeric) - value of the output at each time point as the experimental measurements
 
-## ``checkModel`` - Find the simulation file for a given model
+## ``checkModel`` 
+
+Find the simulation file for a given model
+
 ```
 checkModel <- function(modelName,modelFile=NULL)
 ```
@@ -236,7 +245,9 @@ In any case, this function stops execution if the model file doesn't exist.
 The returned value is "modelName" with an additional comment about which file to use for simulations.
 
 
-## `makeObjective` - Creates Objective functions from ingredients
+## `makeObjective` 
+
+Creates Objective functions from ingredients
 
 ```
 makeObjective <- function(experiments,modelName,distance,parMap=identity,mc.cores=detectCores())
@@ -282,7 +293,10 @@ The output of `ABCMCMC` is a list containing the following data:
 * `acceptanceRate` (numeric) - fraction of parameters in the ABCMCMC chain that were proposed and accepted.
 * `nRegularizations` (integer) - number of regularizations performed on the covariance matrix for the moves proposed in the algorithm
 
-## `checkFitWithPreviousExperiments` - ABC acceptance of currently sampled values given old data (Prior)
+## `checkFitWithPreviousExperiments` 
+
+ABC acceptance of currently sampled values given old data (Prior)
+
 ```
 checkFitWithPreviousExperiments <- function(draws, objectiveFunction, delta)
 ```
