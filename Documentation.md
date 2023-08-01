@@ -271,7 +271,10 @@ The output is a function that accepts one argument as input (a numeric vector or
 
 The Approximate Bayesian Computation Markov chain Monte Carlo (ABCMCMC) algorithm is implemented in our toolset in function `ABCMCMC`. In the ABCMCMC algorithm, parameters are proposed and used to simulate the model. The simulated data are then compared with the experimental data. Usually, not all the experimental data are used in this process. It is therefore interesting to check if a chain of sampled parameters is "in agreement" with another set of experimental data, which was not use to generate the ABCMCMC chain of samples. This can be performed with function `checkFitWithPreviousExperiments`.
 
-## `ABCMCMC` - Build a chain of parameters approximately distributed as the posterior distribution of model parameters
+## `ABCMCMC` 
+
+Build a chain of parameters approximately distributed as the posterior distribution of model parameters
+
 ```
 ABCMCMC <- function(objectiveFunction, startPar, nSims, Sigma0, delta, dprior, acceptanceProbability=NULL)
 ```
