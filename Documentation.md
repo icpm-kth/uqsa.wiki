@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 ```R
 # requires the 'remotes' package
