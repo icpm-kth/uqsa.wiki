@@ -313,5 +313,5 @@ This function tests the samples in `draws` with experimental data that have not 
 **Output** (numeric) 
 Filtered subset (matrix) of acceptable parameter draws
 
-# Do global sensitivity analysis (on the posterior sample)
+# Perform global sensitivity analysis (on the posterior sample)
 
