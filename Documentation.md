@@ -111,91 +111,129 @@ Nair, A. G., Gutierrez-Arenas, O., Eriksson, O., Jauhiainen, A., Blackwell, K. T
 biology and translational science, 123, 277-304.
 ```
 
-
 # Import model and data from an SBtab file into R
 
 The R package `uqsa` imports systems biology models and corresponding data stored in [SBtab](https://www.sbtab.net) files. SBtab is a table format for system biology. An SBtab Document is a set of tables that represent reactions, compounds, parameters, and measured data that correspond to simulations of the model under certain input conditions and initial values. Models can be automatically interconverted between the SBtab format and other modelling formats, such as SBML. For more information about SBtab please refer to [the official git repository](https://github.com/tlubitz/SBtab).
 
 An SBtab document is a collection of [tsv](https://en.wikipedia.org/wiki/Tab-separated_values) files, each containing different information about model and data. All the .tsv files must be located in the same directory. In the following, `SBtabDir` denotes a character variable containing the path of the directory with the SBtab files. 
 
-Functions `import_from_SBtab` and `import_experiments` (defined in file "import_from_SBtab.R") allow to import, respectively, a model and its corresponding experimental data from SBtab files.
-
-
 ## R-functions
-### `import_from_SBtab` 
 
-Import Systems Biology Models given in Tabular Form
+The [icpm-kth/SBtabVFGEN] package has functions to import a model with the data into R datastructures:
 
-```
-import_from_SBtab <- function(SBtabDir)
-```
-This function uses SBtabVFGEN to read a series of tsv files, each containing one systems biology table that together create a model (Reactions, Parameters, etc.). The model is converted to a vfgen compatible file. This file is processed by vfgen through a system call to create source code for R (deSolve) and C (GSL solvers).
-
-This requires [vfgen](https://github.com/WarrenWeckesser/vfgen) to be installed (it is not an R package).
-
-**Input arguments**
-
-* `SBtabDir` (string) - local directory that contains the`.tsv` files with SBtab content
-
-**Output**(list)
-
-The model as a list of data.frames, one per tsv file, the Document title is attached as a comment attribute: `comment(model)` outputs "Document Title". The list contains the following elements, containing information about several parts of the model:
-    - `Compound` (list)
-    - `Input` (list)
-    - `Output` (list)
-    - `Parameter` (list)
-    - `Reactions` (list)
-    - `Expressions` (list) - expressions that relate compounds and parameters with each other
-    - `Experiments` (list) - list with information about experiments. Detailed information about each experiments is saved in different variables, one variable for each experiment.
-
-
-_Example_
-
-```
-model <- import_from_SBtab(SBtabDir)
-comment(model)
-source("model.R")
+```R
+remotes::install_github("icpm-kth/SBtabVFGEN")
 ```
 
-By running function `import_from_SBtab`, two files are created in folder `SBtabDir`:
-* `model_name.vf` - SBtab file converted into vfgen 
-* `model_name.R` - file containing the _vector field_ and the _jacobian_ of the ODE model described in the SBtab file
+and once it is installed:
 
+```R
+model.tsv <- dir(pattern="[.]tsv$")
+model.tab <- SBtabVFGEN::sbtab_from_tsv(model.tsv)
+experiments <- SBtabVFGEN::sbtab.data(model.tab)
+```
 
-### `import_experiments` 
-Reads the Data and Model Contained in an SBtab Document (tsv)
+The `experiments` variable is a list, each member (itself a list), describes a simulation experiment. Each experiment may result in one or more calls to the simulator (in C this amounts to resetting the driver of the chosen solver). An experiment has the properties:
+
+|item|type|meaning|
+|---:|:------:|:---|
+|input|numeric vector|known input parameters|
+|initialTime|numeric vector|a scalar time $t_0$ |
+|initialState|numeric vector|initial state $x_0$ of the ode $\dot x = f(x(t),t,p=c(k,u))$, $x(t_0)=x_0$ |
+|outputTimes|numeric vector|a time vector that corresponds to when measurements were taken|
+|outputValues|data.frame|the values of the data at the above outputTimes|
+|errorValues|data.frame|an indication of the measurement error/noise|
+|events|list|a sudden transformation event|
+
+### Scheduled Events
+
+an experiment can contain sudden events, in *systems biology* this is useful to describe experiments that include an intervention at a specified time (activation, silencing, stimulus, action potential, etc.), these events happen much faster than the system dynamics and modelling them exactly would slow down the solver dramatically. In the case of an event at $t$, the solver is stopped, a linear (or affine) transformation to the current state $x(t)$ and parameters is applied (but in C):
+
+$$ x(t) := A x(t) + b $$
+(this is an assignment, not a mathematical equality, there is a discontinuity if $A$ and $b$ have non-trivial values)
+
+Each `experiment[[i]]$event` has this structure:
+
+- `experiment[[1]]$event`
+    + `time` (a numeric vector, the event scheudule)
+    + `tf` (a list with two items, both affine transformations)
+        + `state` (the state transformation)
+            + `A` (a three dimensional array, where the third dimension corresponds to the time)
+            + `b` (a three dimensional array, with the second dimension always being 1, and third as long as the time vector)
+        + `param` (the parameter transformation)
+            + `A` (a three dimensional array, where the third dimension corresponds to the time)
+            + `b` (a three dimensional array, with the second dimension always being 1, and third as long as the time vector)
+- `experiment[[2]]$event`
+    + [...]
+- `experiment[[3]]$event`
+    + [...]
+
+same type of content for each experiment.
+
+### GaussianMeasurement errors
+
+For Gaussian noise, `errorValues` can be the standard deviation of the mean. the data frame has the same shape and names as the output values. The usual way to write this somewhere is typically
 
 ```
-import_experiments <- function(modelName=NULL, SBtabDir)
+outputValues ± errorValues
 ```
-This function imports the information contained in the SBtab document using the SBtabVFGEN package.
-The data contents are reorganised into a list of simulation experiments (initial values, measurement time points, etc.).
 
-**Input arguments**
-* `modelName` (character) - name of the SBtab document
-* `SBtabDir` (character) - local directory that contains the`.tsv` files with SBtab content
+For other error models the user can decide what kind of values are useful and use them in their custom scroing functions.
 
-**Output** (list)
-List `experiments` of simulation experiments and data corresponding to that simulation. Each element `experiments[[i]]` of the list corresponds to a simulation experiment and it is, in turn, a list with the following elements:
-    - `initialState` (numeric) - vector of initial states of the experiment
-    - `input` (numeric) - vector of inputs to the experiment
-    - `outputTimes` (numeric) - vector of time points at which the output measurements of the experiments were performed
-    - `outputNames` (character) - vector of names of the corresponding output compounds
-    - `outputId` (character) - strings with the SBtab id of the corresponding output compounds
-    - `outputValues` (numeric) - vector of the same length as `outputTimes`, containing the time measurements of the output
-    - `outputFunction` (function) - function that transforms the state vector (given as input) into a vector of outputs, corresponding to the quantity measured in the considered experiment
-    - `errorNames` (character) - (if available in the SBtab) vector of names of the error measurements
-    - `errorValues` (numeric) - (if available in the SBtab) vector of of the same length as `outputTimes`, containing the measurement errors at each time point
+### The model itself
 
-***
+If you need the model as an ordinary differential equation (compatible with deSolve):
+
+```R
+model.tsv <- dir(pattern="[.]tsv$")
+model.tab <- SBtabVFGEN::sbtab_from_tsv(model.tsv)
+SBtabVFGEN::sbtab_to_vfgen(model.tab,cla=FALSE)
+```
+this will write a file called MODEL.vf, which encodes the model as an ODE. This file is compatible with the [vfgen](https://warrenweckesser.github.io/vfgen/) tool; it creates code in many languages from this vf file. Alternatively, you can use our tool: [icpm-kth/RPN-derivative] which contains a shell script [ode.sh](icpm-kth/RPN/derivative/sh/ode.sh), this script uses either the derivative binary from RPN-derivative, [maxima](https://maxima.sourceforge.io/), or [yacas](https://yacas.readthedocs.io/en/latest/) to claculate analytical derivatives for the jacobian function (vfgen uses the [ginac](https://www.ginac.de/) library).
+
+```sh
+$ git clone https://github.com/icpm-kth/RPN-derivative.git
+$ cd RPN-derivative
+$ sh/ode.sh -R --maxima MODEL.vf 
+```
+
+Note: `ode.sh` is compatible with the same vf files from SBtabVFGEN.
+
+Maxima needs to be installed for this backend to work.
+
+Alternatively:
+
+```sh
+$ git clone https://github.com/icpm-kth/RPN-derivative.git
+$ cd RPN-derivative
+$ make && sudo make install
+$ sh/ode.sh -R MODEL.vf 
+```
+
+which by default will use the derivative function. The R script created this way contains the functions that deSolve would need to simulate it,but also functions that return default initial values, default parameters, the parameter jacobian, output functions (a model of the measurements available for the system). In the same file, there is a `model` variable (named *model*) which contains the same functions but with anonymous names, e.g.: `model$jac()` is the jacobian function.
 
 # Simulate Systems Biology Models
 
-A fundamental task performed in our toolset is simulating from the model (imported from an SBtab document), given different choices of initial states, parameters and inputs. The functions defined in file "runModel.R" are related to this task.
+A fundamental task performed in our tool set is simulating the model (imported from an SBtab document), given different choices of initial states, parameters and inputs. But only the parameters will vary often, during ABC or MCMC in general as that is a parameter estimation task. For this reason we provide two closure generating functions:
 
-Simulation experiments (imported with `import_experiments`) consist at least of initial values for the state variables, a parameter vector, and a list of times at which the solution needs to be known. In addition, a model usually has observables: values that depend on the state variables and can be measured in a real experiment. These are modeled by output functions, also imported via `import_experiments`.
+- `simulate <- simulator.c(experiments, modelName, parMap = identity)`
+- `simulate <- simulator.R(experiments, model, parMap = identity)`
 
-We distinguish normal parameters (that we refer to as _parameters_) and input parameters (that we call _inputs_). _Input_ parameters are known and not subject to any estimation procedure. Furthermore, they are meant to represent the experimental conditions, so they are either under direct control of the experimenter or very carefully measured. The inputs are probably different for each simulation experiment in at least one value.
+Both return a function with the interface: `simulate(p)`, where `p` is a parameter matrix (each column is one parameter vector). The experiments to simulate, the model to use and how to transform the parameter vectors before passing them to the model are all implicit in `simulate`.
+
+```R
+modelName <- checkModel("muModel","myModel_gvf.c")
+simulate <- simulator.c(experiments, modelName, parMap = exp)
+p<-matrix(c(1,2,3),3,5)
+yf<-simulate(p)
+```
+will return a list of the same length as experiments, with solutions at the outputTimes indicated in the experiments, for state variables and output functions:
+
+```
+yf[[1]]$func[i,j,k]
+```
+
+This is the value of the output function `i` for experiment `1`, at outputTimes[j], for parameter set `p[,k]`.
 
 ## R-functions
 
