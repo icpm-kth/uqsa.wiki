@@ -7,6 +7,7 @@ This Wiki covers
     - Example Models (included with the package)
 2. [Data](Data) import
     - SBtab can contain data, but is not mandatory
+    - event system (scheduled simulated events)
 3. [Model](Models) Import
     - SBtab can be used to store the model
     - this is not mandatory
