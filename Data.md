@@ -29,7 +29,7 @@ For the most part, in our case, an SBtab document is a collection of [tsv](https
 
 Each type of items gets a TSV file, see our examples. Still, a user can circumvent this entire format by just writing the C code or R code for the model by hand or an entirely different tool, such as [VFGEN](https://warrenweckesser.github.io/vfgen/) itself, or an SBML related project like [SBFC](https://www.ebi.ac.uk/biomodels/tools/converters/) that generates code.
 
-### Scheduled Events
+# Scheduled Events
 
 an experiment can contain sudden events, in *systems biology* this is useful to describe experiments that include an intervention at a specified time (activation, silencing, stimulus, action potential, etc.), these events happen much faster than the system dynamics and modelling them exactly would slow down the solver dramatically. In the case of an event at $t$, the solver is stopped, a linear (or affine) transformation to the current state $x(t)$ and parameters $p$ is applied (in C):
 
