@@ -1,7 +1,21 @@
 This Wiki covers
 
-1. [Documentation](Documentation) with installation instructions
+1. [Documentation](Documentation) covering
+    - License
+    - Installation
+    - Prerequisites
+    - Example Models (included with the package)
 2. [Data](Data) import
+    - SBtab can contain data, but is not mandatory
 3. [Model](Models) Import
-4. [Simulations]() of the model and objective functions
-5. [ABC](ABC%20Sampling)
+    - SBtab can be used to store the model
+    - this is not mandatory
+    - Parameters (input parameters & intrinsic model parameters)
+4. [Simulations]() of the model, with subtopics
+    - objective functions
+    - simulators (closures)
+5. [ABC](ABC%20Sampling) Sampling, with subtopics
+    - prior distribution
+    - posterior distribution
+    - iteration of sampling
+6. [Citation](Cite) of this package
