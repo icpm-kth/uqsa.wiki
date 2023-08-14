@@ -29,6 +29,31 @@ For the most part, in our case, an SBtab document is a collection of [tsv](https
 
 Each type of items gets a TSV file, see our examples. Still, a user can circumvent this entire format by just writing the C code or R code for the model by hand or an entirely different tool, such as [VFGEN](https://warrenweckesser.github.io/vfgen/) itself, or an SBML related project like [SBFC](https://www.ebi.ac.uk/biomodels/tools/converters/) that generates code.
 
+### Scheduled Events
+
+an experiment can contain sudden events, in *systems biology* this is useful to describe experiments that include an intervention at a specified time (activation, silencing, stimulus, action potential, etc.), these events happen much faster than the system dynamics and modelling them exactly would slow down the solver dramatically. In the case of an event at $t$, the solver is stopped, a linear (or affine) transformation to the current state $x(t)$ and parameters $p$ is applied (in C):
+
+$$ x(t) := A x(t) + b $$
+(this is an assignment, not a mathematical equality, there is a discontinuity if $A$ and $b$ have non-trivial values)
+
+Each `experiment[[i]]$event` has this structure:
+
+- `experiment[[1]]$event`
+    + `time` (a numeric vector, the event schedule)
+    + `tf` (a named list with two items, both affine transformations)
+        + `state` (the state transformation, a named list)
+            + `A` (a three dimensional array, where the third dimension corresponds to the time)
+            + `b` (a three dimensional array, with the second dimension always being 1, and third as long as the time vector)
+        + `param` (the parameter transformation, a named list)
+            + `A` (a three dimensional array, where the third dimension corresponds to the time)
+            + `b` (a three dimensional array, with the second dimension always being 1, and third as long as the time vector)
+- `experiment[[2]]$event`
+    + [...]
+- `experiment[[3]]$event`
+    + [...]
+
+same type of content for each experiment. In some cases it is permissible to omit parts if they are trivial ($b$ is trivial if it is `0`, the neutral element of addition). In such cases, omitted items can be `NULL` (this may not work in some combinations, subject to improvement).
+
 # R-functions
 
 The [icpm-kth/SBtabVFGEN] package has functions to import a model with the data into R data structures:
@@ -57,30 +82,6 @@ The `experiments` variable is a list, each member (itself a list), describes a s
 |errorValues|data.frame|an indication of the measurement error/noise|
 |events|list|a sudden transformation event|
 
-### Scheduled Events
-
-an experiment can contain sudden events, in *systems biology* this is useful to describe experiments that include an intervention at a specified time (activation, silencing, stimulus, action potential, etc.), these events happen much faster than the system dynamics and modelling them exactly would slow down the solver dramatically. In the case of an event at $t$, the solver is stopped, a linear (or affine) transformation to the current state $x(t)$ and parameters $p$ is applied (in C):
-
-$$ x(t) := A x(t) + b $$
-(this is an assignment, not a mathematical equality, there is a discontinuity if $A$ and $b$ have non-trivial values)
-
-Each `experiment[[i]]$event` has this structure:
-
-- `experiment[[1]]$event`
-    + `time` (a numeric vector, the event schedule)
-    + `tf` (a named list with two items, both affine transformations)
-        + `state` (the state transformation, a named list)
-            + `A` (a three dimensional array, where the third dimension corresponds to the time)
-            + `b` (a three dimensional array, with the second dimension always being 1, and third as long as the time vector)
-        + `param` (the parameter transformation, a named list)
-            + `A` (a three dimensional array, where the third dimension corresponds to the time)
-            + `b` (a three dimensional array, with the second dimension always being 1, and third as long as the time vector)
-- `experiment[[2]]$event`
-    + [...]
-- `experiment[[3]]$event`
-    + [...]
-
-same type of content for each experiment. In some cases it is permissible to omit parts if they are trivial ($b$ is trivial if it is `0`, the neutral element of addition). In such cases, omitted items can be `NULL` (this may not work in some combinations, subject to improvement).
 
 # Gaussian Measurement errors
 
