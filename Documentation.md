@@ -36,7 +36,10 @@ The R package `uqsa` contains examples that in addition to the normal package de
     - [maxima](https://maxima.sourceforge.io/)
     - [yacas](http://www.yacas.org/index.html)
     - the [RPN-derivative](icpm-kth/RPN-derivative) package itself has a code to perform derivatives (needs `make && sudo make install`)
-Besides, an R kernel for jupyter notebooks [IRkernel](https://github.com/IRkernel/IRkernel) is required to run the Jupyter notebook with examples.
+
+An R kernel for jupyter notebooks [IRkernel](https://github.com/IRkernel/IRkernel) is required to run the Jupyter notebook with examples.
+
+### Note on Model code
 
 Strictly speaking auto-generation of code is not required, the user can also hand-craft the model code and just not use any of the SBtab related functionality. This package only requires either R code for `deSolve` or C code for `gsl_odeiv2` (https://www.gnu.org/software/gsl/doc/html/ode-initval.html)
 
