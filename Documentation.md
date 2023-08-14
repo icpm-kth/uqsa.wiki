@@ -48,7 +48,7 @@ All user visible functions have a manual (e.g. run `> ?ABCMCMC` in R)
 
 ***
 
-# Demos
+# Example Models
 
 A simple example using the AKAR4 model is available as a Jupyter notebook in the file [`UQ_AKAR4.ipynb`](https://github.com/icpm-kth/uqsa/blob/master/UQ_AKAR4.ipynb). You can run it locally after installing Jupyter (read [here](https://jupyter.org/install) for further imformation).
 
