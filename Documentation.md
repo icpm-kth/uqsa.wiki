@@ -1,4 +1,4 @@
-This Wiki covers
+Table of contents
 
 1. [Documentation](Documentation) covering
     - License
