@@ -1,4 +1,8 @@
-Table of contents
+The [project website](https://icpm-kth.github.io/uqsa/index.html) offers the full documentation, a function reference, and example articles.
+
+This wiki currently contains a subset of the web-sites material.
+
+## Table of contents
 
 1. [Documentation](Documentation) covering
     - License
