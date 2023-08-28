@@ -1,15 +1,3 @@
-# Source code 
-
-https://github.com/icpm-kth/uqsa
-
-# Release
-
-2023a
-
-# License
-
-The code is distributed under the GNU General Public License v3.0.
-
 # Installation
 
 ```R
@@ -44,19 +32,3 @@ An R kernel for jupyter notebooks [IRkernel](https://github.com/IRkernel/IRkerne
 Strictly speaking auto-generation of code is not required, the user can also hand-craft the model code and just not use any of the SBtab related functionality. This package only requires either R code for `deSolve` or C code for `gsl_odeiv2` (https://www.gnu.org/software/gsl/doc/html/ode-initval.html)
 
 All user visible functions have a manual (e.g. run `> ?ABCMCMC` in R)
-
-
-***
-
-# Example Models
-
-A simple example using the AKAR4 model is available as a Jupyter notebook in the file [`UQ_AKAR4.ipynb`](https://github.com/icpm-kth/uqsa/blob/master/UQ_AKAR4.ipynb). You can run it locally after installing Jupyter (read [here](https://jupyter.org/install) for further imformation).
-
-Three larger examples are available in the form of R scripts and can be run locally or (preferably) on a computer cluster:
-* [AKAP79 ODE model](https://github.com/icpm-kth/uqsa/blob/master/inst/extdata/AKAP79/runABCMCMC_AKAP79.R)
-* [CaMKII ODE model](https://github.com/icpm-kth/uqsa/blob/master/inst/extdata/CaMKII/runABCMCMC_CaMKII.R)
-* [AKAR4 stochastic model](https://github.com/icpm-kth/uqsa/blob/master/inst/extdata/AKAR4/runABCMCMC_AKAR4_withStochasticStimulation.R)
-
-For the ODE models we added measurement noise or used a acceptance probability in order to allow the use of ABC ([Alahmadi et al 2020](http://dx.doi.org/10.1098/rsos.191315)).
-  
-The demo R scrips can be found in the folder [`inst/extdata`](https://github.com/icpm-kth/uqsa/tree/master/inst/extdata).
